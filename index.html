@@ -1,1 +1,877 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NutriSense — SE223 Database Management System Presentation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Top Progress Bar -->
+  <div class="progress-track">
+    <div class="progress-fill" id="progressFill"></div>
+  </div>
 
+  <!-- Main Presentation Stage -->
+  <main class="deck" id="deck">
+
+    <!-- ==================== SLIDE 1: COVER ==================== -->
+    <section class="slide active" data-title="Cover — NutriSense">
+      <div class="slide-inner cover-grid">
+        <div class="cover-left">
+          <div class="eyebrow">SE223 &bull; DATABASE MANAGEMENT SYSTEM</div>
+          <h1 class="hero-title">Nutri<span class="grad-text">Sense</span></h1>
+          <p class="hero-subtitle">
+            Relational Database System &amp; Smart Multi-Item Surroundings Food Scanner
+          </p>
+
+          <div class="pill-row">
+            <span class="pill pill-blue">15 Tables (3NF)</span>
+            <span class="pill pill-green">MySQL / XAMPP</span>
+            <span class="pill pill-orange">AI Multi-Scanner</span>
+          </div>
+
+          <div class="presenter-grid">
+            <div class="meta-block">
+              <span class="meta-label">PRESENTED BY</span>
+              <strong class="meta-value">SHIFUR RAHMAN SIHAB</strong>
+            </div>
+            <div class="meta-block">
+              <span class="meta-label">STUDENT ID</span>
+              <strong class="meta-value">253-35-480</strong>
+            </div>
+            <div class="meta-block meta-wide">
+              <span class="meta-label">COURSE CODE &amp; TITLE</span>
+              <strong class="meta-value">SE223 — Database Management System</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="cover-right">
+          <div class="qr-card">
+            <span class="qr-badge">LIVE DEPLOYED WEB APP</span>
+            <div class="qr-frame">
+              <img
+                src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&color=0f172a&bgcolor=ffffff&data=https://nutri-sense-gamma.vercel.app"
+                alt="QR code for NutriSense web app"
+              />
+            </div>
+            <p class="qr-caption">Scan here to visit NutriSense</p>
+            <a href="https://nutri-sense-gamma.vercel.app" target="_blank" rel="noopener" class="qr-link">
+              https://nutri-sense-gamma.vercel.app
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 2: PLATFORM OVERVIEW ==================== -->
+    <section class="slide" data-title="Platform Overview">
+      <div class="slide-inner">
+        <header class="slide-header">
+          <div class="eyebrow">02 &bull; PLATFORM OVERVIEW</div>
+          <h2>What is NutriSense?</h2>
+          <p class="subtitle">Transforms user biometrics into daily macro targets &amp; dynamically adjusts nutrition during illness</p>
+        </header>
+
+        <div class="overview-layout">
+          <!-- Left Column -->
+          <div class="overview-col">
+            <div class="info-card border-blue">
+              <div class="card-banner bg-blue">01 &nbsp; USER BIOMETRICS</div>
+              <ul class="clean-list">
+                <li>Height (cm/ft) &amp; Weight</li>
+                <li>Age, Gender &amp; Job Type</li>
+                <li>Activity Level (5 tiers)</li>
+                <li>Goal: Lose / Recomp / Gain</li>
+              </ul>
+            </div>
+
+            <div class="info-card border-slate">
+              <div class="card-banner bg-slate">THE REAL-WORLD GAP</div>
+              <p class="gap-quote">
+                At campus stalls &amp; food courts, diners must guess:
+                <strong>"Is this safe for my allergy, illness, or calorie limit?"</strong>
+              </p>
+            </div>
+          </div>
+
+          <!-- Center Hub -->
+          <div class="hub-stage">
+            <div class="hub-ring">
+              <div class="hub-seg seg-blue">
+                <span class="hub-num bg-blue">01</span>
+                <span class="hub-step-label">STEP 01</span>
+                <strong>BIOMETRIC<br />INPUTS</strong>
+              </div>
+              <div class="hub-seg seg-green">
+                <span class="hub-num bg-green">02</span>
+                <span class="hub-step-label">STEP 02</span>
+                <strong>DAILY TARGET<br />CALCULATION</strong>
+              </div>
+              <div class="hub-seg seg-orange">
+                <span class="hub-num bg-orange">03</span>
+                <span class="hub-step-label">STEP 03</span>
+                <strong>ILLNESS-ADAPTIVE<br />MEAL OUTPUT</strong>
+              </div>
+              <div class="hub-center">
+                <div class="dot-trio">
+                  <span class="dot bg-blue"></span>
+                  <span class="dot bg-green"></span>
+                  <span class="dot bg-orange"></span>
+                </div>
+                <h3>NUTRISENSE</h3>
+                <span>CORE PROCESS ENGINE</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Column -->
+          <div class="overview-col">
+            <div class="info-card border-green">
+              <div class="card-banner bg-green">02 &nbsp; NUTRITION TARGETS</div>
+              <ul class="clean-list">
+                <li>Computes BMR &amp; TDEE</li>
+                <li>BMI &amp; Health Category</li>
+                <li>Protein, Carbs, Fat, Fiber</li>
+                <li>Saved in <code>nutrition_targets</code></li>
+              </ul>
+            </div>
+
+            <div class="info-card border-orange">
+              <div class="card-banner bg-orange">03 &nbsp; ADAPTIVE SAFETY</div>
+              <ul class="clean-list">
+                <li>Fever, Gastritis, Cold, Sore Throat &amp; Fatigue</li>
+                <li>Blocks User Allergens</li>
+                <li>7-Day Illness-Safe Plan</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>NutriSense &bull; SE223 Database Management System</span>
+          <span>02 / 09</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 3: KEY INNOVATION (FOOD SCANNER) ==================== -->
+    <section class="slide" data-title="Smart Food Scanner">
+      <div class="slide-inner">
+        <header class="slide-header">
+          <div class="eyebrow">03 &bull; KEY INNOVATION</div>
+          <h2>Food Scanner</h2>
+          <p class="subtitle">Detects every available food at a stall in one frame, cross-checks DB safety rules &amp; logs picked items</p>
+        </header>
+
+        <div class="zigzag-flow">
+          <div class="flow-step step-top">
+            <div class="dashed-box box-blue">
+              <h4 class="text-blue">01 CAPTURE</h4>
+              <p>Snap 1 photo of a cafeteria or food stall</p>
+            </div>
+            <div class="step-circle ring-blue">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                <circle cx="12" cy="13" r="4"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="flow-connector conn-down-blue"></div>
+
+          <div class="flow-step step-bottom">
+            <div class="step-circle ring-cyan">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/>
+                <rect x="7" y="7" width="4" height="4" rx="1"/>
+                <rect x="13" y="13" width="4" height="4" rx="1"/>
+              </svg>
+            </div>
+            <div class="dashed-box box-cyan">
+              <h4 class="text-cyan">02 MULTI-DETECT</h4>
+              <p>AI detects all visible foods + bounding boxes</p>
+            </div>
+          </div>
+
+          <div class="flow-connector conn-up-cyan"></div>
+
+          <div class="flow-step step-top">
+            <div class="dashed-box box-green">
+              <h4 class="text-green">03 DB CROSS-CHECK</h4>
+              <p>Matches <code>user_allergies</code> &amp; active <code>illness_mode</code></p>
+            </div>
+            <div class="step-circle ring-green">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+              </svg>
+            </div>
+          </div>
+
+          <div class="flow-connector conn-down-green"></div>
+
+          <div class="flow-step step-bottom">
+            <div class="step-circle ring-orange">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <div class="dashed-box box-orange">
+              <h4 class="text-orange">04 SAFE / BLOCKED</h4>
+              <p>Flags safe high-protein picks; blocks allergens</p>
+            </div>
+          </div>
+
+          <div class="flow-connector conn-up-orange"></div>
+
+          <div class="flow-step step-top">
+            <div class="dashed-box box-emerald">
+              <h4 class="text-emerald">05 ONE-TAP LOG</h4>
+              <p>Picked items insert into <code>food_logs</code> instantly</p>
+            </div>
+            <div class="step-circle ring-emerald">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <rect x="4" y="3" width="16" height="18" rx="2"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="pipeline-bar">
+          <strong>DATABASE PIPELINE:</strong>
+          <code>scan_sessions (1)</code> &rarr;
+          <code>scan_detected_items (N)</code> &rarr;
+          <code>food_catalog + user_allergies</code> &rarr;
+          <code>food_logs (1 : 0..1)</code>
+        </div>
+
+        <footer class="slide-footer">
+          <span>NutriSense &bull; SE223 Database Management System</span>
+          <span>03 / 09</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 4: FULL ER DIAGRAM ==================== -->
+    <section class="slide" data-title="Full ER Diagram (15 Tables)">
+      <div class="slide-inner">
+        <header class="slide-header compact-header">
+          <div class="eyebrow">04 &bull; FULL ER DIAGRAM</div>
+          <h2>NutriSense Complete Entity-Relationship Diagram <span class="muted-tag">(15 Tables &bull; 3NF &bull; Crow's Foot)</span></h2>
+        </header>
+
+        <div class="erd-topbar">
+          <div class="erd-title-block">
+            <strong>NUTRISENSE — 3NF ENTITY-RELATIONSHIP DIAGRAM</strong>
+            <span>15 Normalized MySQL (InnoDB) Tables &bull; Click a domain to highlight</span>
+          </div>
+          <div class="erd-filters" id="erdFilters">
+            <button class="erd-filter active" data-domain="all">All (15)</button>
+            <button class="erd-filter f-core" data-domain="core">Core User &amp; Health</button>
+            <button class="erd-filter f-allergen" data-domain="allergen">Allergens &amp; Conditions</button>
+            <button class="erd-filter f-scanner" data-domain="scanner">Smart Scanner &amp; Logs</button>
+            <button class="erd-filter f-catalog" data-domain="catalog">Food Catalog &amp; Plans</button>
+          </div>
+        </div>
+
+        <div class="erd-grid" id="erdGrid">
+          <!-- Domain 1: Core User & Health -->
+          <div class="erd-table dom-core" data-domain="core">
+            <div class="erd-head bg-core">users <span>1 : N / 1 : 1</span></div>
+            <div class="erd-rows">
+              <div><b class="k-pk">PK</b> user_id <em>INT</em></div>
+              <div>full_name <em>VARCHAR(100)</em></div>
+              <div><b class="k-uq">UQ</b> email <em>VARCHAR(150)</em></div>
+              <div>illness_mode <em>ENUM</em></div>
+            </div>
+          </div>
+
+          <div class="erd-table dom-core" data-domain="core">
+            <div class="erd-head bg-core">user_health_profiles <span>1 : 1</span></div>
+            <div class="erd-rows">
+              <div><b class="k-pk">PK,FK</b> user_id <em>INT</em></div>
+              <div>age / gender <em>TINYINT/ENUM</em></div>
+              <div>height_cm / weight_kg <em>DEC</em></div>
+              <div>activity_level / goal <em>ENUM</em></div>
+            </div>
+          </div>
+
+          <div class="erd-table dom-core" data-domain="core">
+            <div class="erd-head bg-core">nutrition_targets <span>1 : 1</span></div>
+            <div class="erd-rows">
+              <div><b class="k-pk">PK</b> target_id <em>INT</em></div>
+              <div><b class="k-fk">FK,UQ</b> user_id <em>INT</em></div>
+              <div>bmr / tdee / kcal <em>INT</em></div>
+              <div>protein / carbs / fat <em>INT</em></div>
+            </div>
+          </div>
+
+          <div class="erd-table dom-core" data-domain="core">
+            <div class="erd-head bg-core">notifications <span>N : 1</span></div>
+            <div class="erd-rows">
+              <div><b class="k-pk">PK</b> notification_id <em>INT</em></div>
+              <div><b class="k-fk">FK</b> user_id <em>INT</em></div>
+              <div>title / category <em>VARCHAR</em></div>
+              <div>is_read <em>BOOLEAN</em></div>
+            </div>
+          </div>
+
+          <!-- Domain 2: Allergens & Medical -->
+          <div class="erd-table dom-allergen" data-domain="allergen">
+            <div class="erd-head bg-allergen">allergens <span>1 : N</span></div>
+            <div class="erd-rows">
+              <div><b class="k-pk">PK</b> allergen_id <em>INT</em></div>
+              <div><b class="k-uq">UQ</b> allergen_name <em>VARCHAR(60)</em></div>
+              <div>severity_note <em>VARCHAR(150)</em></div>
+            </div>
+          </div>
+
+          <div class="erd-table dom-allergen" data-domain="allergen">
+            <div class="erd-head bg-allergen">user_allergies <span>3NF Junction</span></div>
+            <div class="erd-rows">
+              <div><b class="k-pk">PK,FK</b> user_id <em>INT</em></div>
+              <div><b class="k-pk">PK,FK</b> allergen_id <em>INT</em></div>
+              <div>severity <em>ENUM</em></div>
+            </div>
+          </div>
+
+          <div class="erd-table dom-allergen" data-domain="allergen">
+            <div class="erd-head bg-allergen">food_allergens <span>3NF Junction</span></div>
+            <div class="erd-rows">
+              <div><b class="k-pk">PK,FK</b> food_id <em>INT</em></div>
+              <div><b class="k-pk">PK,FK</b> allergen_id <em>INT</em></div>
+            </div>
+          </div>
+
+          <div class="erd-table dom-allergen" data-domain="allergen">
+            <div class="erd-head bg-allergen">health_conditions <span>1 : N</span></div>
+            <div class="erd-rows">
+              <div><b class="k-pk">PK</b> condition_id <em>INT</em></div>
+              <div><b class="k-uq">UQ</b> condition_name <em>VARCHAR(80)</em></div>
+              <div>dietary_guideline <em>VARCHAR</em></div>
+            </div>
+          </div>
+
+          <div class="erd-table dom-allergen" data-domain="allergen">
+            <div class="erd-head bg-allergen">user_health_conditions <span>3NF Junction</span></div>
+            <div class="erd-rows">
+              <div><b class="k-pk">PK,FK</b> user_id <em>INT</em></div>
+              <div><b class="k-pk">PK,FK</b> condition_id <em>INT</em></div>
+              <div>diagnosed_year <em>SMALLINT</em></div>
+            </div>
+          </div>
+
+          <!-- Domain 3: Smart Scanner & Logs -->
+          <div class="erd-table dom-scanner" data-domain="scanner">
+            <div class="erd-head bg-scanner">scan_sessions <span>1 : N</span></div>
+            <div class="erd-rows">
+              <div><b class="k-pk">PK</b> scan_id <em>INT</em></div>
+              <div><b class="k-fk">FK</b> user_id <em>INT</em></div>
+              <div>location_label <em>VARCHAR(100)</em></div>
+              <div>total_items_detected <em>INT</em></div>
+            </div>
+          </div>
+
+          <div class="erd-table dom-scanner" data-domain="scanner">
+            <div class="erd-head bg-scanner">scan_detected_items <span>1 : 0..1</span></div>
+            <div class="erd-rows">
+              <div><b class="k-pk">PK</b> detected_item_id <em>INT</em></div>
+              <div><b class="k-fk">FK,UQ</b> scan_id / food_id <em>INT</em></div>
+              <div>confidence_score <em>DEC(5,2)</em></div>
+              <div>is_recommended / picked <em>BOOL</em></div>
+            </div>
+          </div>
+
+          <div class="erd-table dom-scanner" data-domain="scanner">
+            <div class="erd-head bg-scanner">food_logs <span>N : 1</span></div>
+            <div class="erd-rows">
+              <div><b class="k-pk">PK</b> log_id <em>INT</em></div>
+              <div><b class="k-fk">FK</b> user_id / food_id <em>INT</em></div>
+              <div><b class="k-fk">FK</b> detected_item_id <em>INT NULL</em></div>
+              <div>meal_type / servings <em>ENUM/DEC</em></div>
+            </div>
+          </div>
+
+          <!-- Domain 4: Food Catalog & Plans -->
+          <div class="erd-table dom-catalog" data-domain="catalog">
+            <div class="erd-head bg-catalog">food_catalog <span>1 : N</span></div>
+            <div class="erd-rows">
+              <div><b class="k-pk">PK</b> food_id <em>INT</em></div>
+              <div><b class="k-uq">UQ</b> food_name <em>VARCHAR(120)</em></div>
+              <div>calories / protein / carbs <em>DEC</em></div>
+              <div>is_illness_friendly <em>BOOLEAN</em></div>
+            </div>
+          </div>
+
+          <div class="erd-table dom-catalog" data-domain="catalog">
+            <div class="erd-head bg-catalog">meal_plans <span>1 : 1</span></div>
+            <div class="erd-rows">
+              <div><b class="k-pk">PK</b> meal_plan_id <em>INT</em></div>
+              <div><b class="k-fk">FK,UQ</b> user_id <em>INT</em></div>
+              <div>adapted_for_illness <em>ENUM</em></div>
+              <div>wellness_summary <em>VARCHAR</em></div>
+            </div>
+          </div>
+
+          <div class="erd-table dom-catalog" data-domain="catalog">
+            <div class="erd-head bg-catalog">meal_plan_items <span>N : 1</span></div>
+            <div class="erd-rows">
+              <div><b class="k-pk">PK</b> item_id <em>INT</em></div>
+              <div><b class="k-fk">FK,UQ</b> meal_plan_id <em>INT</em></div>
+              <div><b class="k-fk">FK</b> food_id <em>INT</em></div>
+              <div>day_of_week / meal_slot <em>ENUM</em></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="erd-legend">
+          <strong>NOTATION KEY:</strong> PK = Primary Key &nbsp;|&nbsp; FK = Foreign Key &nbsp;|&nbsp; UQ = Unique &nbsp;|&nbsp;
+          1:1 = One-to-One &nbsp;|&nbsp; 1:N = One-to-Many &nbsp;|&nbsp; 1:0..1 = Optional Log &nbsp;|&nbsp;
+          M:N Resolved via 3NF Junction Tables (<code>user_allergies</code>, <code>user_health_conditions</code>, <code>food_allergens</code>)
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 5: SYSTEM ARCHITECTURE ==================== -->
+    <section class="slide" data-title="System Architecture">
+      <div class="slide-inner">
+        <header class="slide-header">
+          <div class="eyebrow">05 &bull; SYSTEM ARCHITECTURE</div>
+          <h2>15 Normalized Tables Organized into 4 Functional Domains</h2>
+          <p class="subtitle">Implemented in MySQL (via XAMPP / phpMyAdmin)</p>
+        </header>
+
+        <div class="arch-grid">
+          <div class="domain-card border-blue">
+            <div class="domain-head">
+              <div class="domain-title-wrap">
+                <span class="domain-badge bg-blue">01</span>
+                <h3 class="text-blue">CORE USER &amp; HEALTH</h3>
+              </div>
+              <span class="count-pill bg-blue">4 TABLES</span>
+            </div>
+            <div class="table-chips">
+              <span class="chip chip-blue">users</span>
+              <span class="chip chip-blue">user_health_profiles</span>
+              <span class="chip chip-blue">nutrition_targets</span>
+              <span class="chip chip-blue">notifications</span>
+            </div>
+          </div>
+
+          <div class="arch-arrow arrow-right text-blue">&rarr;</div>
+
+          <div class="domain-card border-orange">
+            <div class="domain-head">
+              <div class="domain-title-wrap">
+                <span class="domain-badge bg-orange">02</span>
+                <h3 class="text-orange">ALLERGENS &amp; MEDICAL</h3>
+              </div>
+              <span class="count-pill bg-orange">5 TABLES</span>
+            </div>
+            <div class="table-chips">
+              <span class="chip chip-orange">allergens</span>
+              <span class="chip chip-orange">user_allergies</span>
+              <span class="chip chip-orange">health_conditions</span>
+              <span class="chip chip-orange">user_health_conditions</span>
+              <span class="chip chip-orange">food_allergens</span>
+            </div>
+          </div>
+
+          <div class="domain-card border-teal">
+            <div class="domain-head">
+              <div class="domain-title-wrap">
+                <span class="domain-badge bg-teal">04</span>
+                <h3 class="text-teal">SMART SCANNER &amp; LOGS</h3>
+              </div>
+              <span class="count-pill bg-teal">3 TABLES</span>
+            </div>
+            <div class="table-chips">
+              <span class="chip chip-teal">scan_sessions</span>
+              <span class="chip chip-teal">scan_detected_items</span>
+              <span class="chip chip-teal">food_logs</span>
+            </div>
+          </div>
+
+          <div class="arch-arrow arrow-left text-green">&larr;</div>
+
+          <div class="domain-card border-green">
+            <div class="domain-head">
+              <div class="domain-title-wrap">
+                <span class="domain-badge bg-green">03</span>
+                <h3 class="text-green">FOOD CATALOG &amp; PLANS</h3>
+              </div>
+              <span class="count-pill bg-green">3 TABLES</span>
+            </div>
+            <div class="table-chips">
+              <span class="chip chip-green">food_catalog</span>
+              <span class="chip chip-green">meal_plans</span>
+              <span class="chip chip-green">meal_plan_items</span>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>NutriSense &bull; SE223 Database Management System</span>
+          <span>05 / 09</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 6: DATABASE NORMALIZATION (3NF) ==================== -->
+    <section class="slide" data-title="Database Normalization (3NF)">
+      <div class="slide-inner">
+        <header class="slide-header">
+          <div class="eyebrow">06 &bull; SCHEMA INTEGRITY</div>
+          <h2>Database Normalization (3NF)</h2>
+          <p class="subtitle">Preventing Data Anomalies &amp; Ensuring Data Consistency</p>
+        </header>
+
+        <div class="norm-grid">
+          <div class="norm-card border-blue">
+            <div class="norm-top">
+              <span class="norm-circle bg-blue">01</span>
+              <svg class="norm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+            </div>
+            <h3>Zero Anomalies</h3>
+            <p>Prevents Insert, Update &amp; Delete Anomalies across all 15 relational tables.</p>
+          </div>
+
+          <div class="norm-arrow text-blue">&rarr;</div>
+
+          <div class="norm-card border-green">
+            <div class="norm-top">
+              <span class="norm-circle bg-green">02</span>
+              <svg class="norm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="7.5" cy="15.5" r="5.5"/>
+                <path d="m21 2-9.6 9.6M15.5 7.5l3 3"/>
+              </svg>
+            </div>
+            <h3>Composite Key &amp; 2NF</h3>
+            <p>Eliminates Partial Dependency &amp; Redundancy via dedicated junction tables.</p>
+          </div>
+
+          <div class="norm-arrow text-green">&rarr;</div>
+
+          <div class="norm-card border-orange">
+            <div class="norm-top">
+              <span class="norm-circle bg-orange">03</span>
+              <svg class="norm-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <ellipse cx="12" cy="5" rx="9" ry="3"/>
+                <path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/>
+                <path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/>
+              </svg>
+            </div>
+            <h3>3NF Consistency</h3>
+            <p>Removes Transitive Dependency for Clean Data and strict single-source truth.</p>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>NutriSense &bull; SE223 Database Management System</span>
+          <span>06 / 09</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 7: INTERACTIVE SQL STUDIO ==================== -->
+    <section class="slide" data-title="Interactive SQL Studio">
+      <div class="slide-inner">
+        <header class="slide-header compact-header">
+          <div class="eyebrow">07 &bull; INTERACTIVE SQL STUDIO</div>
+          <h2>DDL Constraints, DML Operations &amp; Multi-Table JOINs</h2>
+          <p class="subtitle">Live split-screen view: SQL queries on the left &rarr; Real Scan #1 SAFE/BLOCKED output on the right</p>
+        </header>
+
+        <div class="sql-tags">
+          <span>PK / FK / UNIQUE</span>
+          <span>CHECK Constraints</span>
+          <span>WHERE + ORDER BY</span>
+          <span>UPDATE / DELETE</span>
+          <span>4 &amp; 5-Table INNER JOIN</span>
+          <span>LEFT JOIN</span>
+        </div>
+
+        <div class="studio-split">
+          <!-- Left SQL Panels -->
+          <div class="sql-column">
+            <div class="code-card">
+              <div class="code-header">
+                <span>DDL_and_DML.sql &nbsp; (Q1–Q3)</span>
+                <span class="badge-mini bg-blue">CHECK &bull; DML</span>
+              </div>
+              <pre><code><span class="kw">CONSTRAINT</span> chk_age <span class="kw">CHECK</span> (age <span class="kw">BETWEEN</span> <span class="num">13</span> <span class="kw">AND</span> <span class="num">100</span>);
+<span class="kw">SELECT</span> food_name, protein_g <span class="kw">FROM</span> food_catalog
+<span class="kw">WHERE</span> is_illness_friendly = <span class="kw">TRUE ORDER BY</span> protein_g <span class="kw">DESC</span>;
+<span class="kw">UPDATE</span> users <span class="kw">SET</span> illness_mode = <span class="str">'none'</span> <span class="kw">WHERE</span> user_id = <span class="num">2</span>;
+<span class="kw">DELETE FROM</span> notifications <span class="kw">WHERE</span> is_read = <span class="kw">TRUE</span>
+  <span class="kw">AND</span> category = <span class="str">'Meal Reminder'</span>;</code></pre>
+            </div>
+
+            <div class="code-card">
+              <div class="code-header">
+                <span>smart_scanner_join.sql &nbsp; (Q4 &bull; Q5 &bull; Q6)</span>
+                <span class="badge-mini bg-green">4-TABLE JOIN</span>
+              </div>
+              <pre><code><span class="kw">SELECT</span> u.full_name, fc.food_name, sdi.confidence_score,
+  <span class="kw">CASE WHEN</span> sdi.is_recommended <span class="kw">THEN</span> <span class="str">'SAFE'</span> <span class="kw">ELSE</span> <span class="str">'BLOCKED'</span> <span class="kw">END</span>
+<span class="kw">FROM</span> scan_sessions ss
+<span class="kw">INNER JOIN</span> users u <span class="kw">ON</span> ss.user_id = u.user_id
+<span class="kw">INNER JOIN</span> scan_detected_items sdi <span class="kw">ON</span> ss.scan_id = sdi.scan_id
+<span class="kw">INNER JOIN</span> food_catalog fc <span class="kw">ON</span> sdi.food_id = fc.food_id
+<span class="kw">WHERE</span> ss.scan_id = <span class="num">1</span> <span class="cmt">-- + Q5: 5-Table Allergen Matrix &amp; Q6: LEFT JOIN</span></code></pre>
+            </div>
+          </div>
+
+          <!-- Right Live Output Panel -->
+          <div class="output-card">
+            <div class="output-top">
+              <div>
+                <div class="output-eyebrow">LIVE QUERY OUTPUT &bull; SCAN #1 (CAMPUS CAFETERIA)</div>
+                <div class="output-user">User: <strong>Suvik Rahman</strong> &nbsp;|&nbsp; Allergies: <span class="text-orange">Peanuts (Severe), Shellfish</span></div>
+              </div>
+              <div class="scan-filter-group" id="scanFilters">
+                <button class="scan-btn active" data-filter="all">All</button>
+                <button class="scan-btn" data-filter="safe">Safe</button>
+                <button class="scan-btn" data-filter="blocked">Blocked</button>
+              </div>
+            </div>
+
+            <div class="scan-results" id="scanResults">
+              <div class="scan-item item-safe" data-status="safe">
+                <div>
+                  <h4>Grilled Chicken Breast</h4>
+                  <p>248 kcal &bull; 46.5g Protein &bull; 96.4% AI</p>
+                </div>
+                <span class="status-pill st-safe">SAFE &bull; LOGGED</span>
+              </div>
+
+              <div class="scan-item item-safe" data-status="safe">
+                <div>
+                  <h4>Banana (Sagor Kola)</h4>
+                  <p>105 kcal &bull; 27.0g Carbs &bull; 94.1% AI</p>
+                </div>
+                <span class="status-pill st-safe">SAFE &bull; LOGGED</span>
+              </div>
+
+              <div class="scan-item item-blocked" data-status="blocked">
+                <div>
+                  <h4>Chingri Malai Curry</h4>
+                  <p>Contains Shellfish Allergen &bull; 91.8% AI</p>
+                </div>
+                <span class="status-pill st-blocked">BLOCKED</span>
+              </div>
+
+              <div class="scan-item item-blocked" data-status="blocked">
+                <div>
+                  <h4>Peanut Butter Toast</h4>
+                  <p>Contains Peanuts (Severe!) &bull; 89.2% AI</p>
+                </div>
+                <span class="status-pill st-blocked">BLOCKED</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>NutriSense &bull; SE223 Database Management System</span>
+          <span>07 / 09</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 8: SQL ANALYTICS COMMAND CENTER ==================== -->
+    <section class="slide" data-title="SQL Analytics Command Center">
+      <div class="slide-inner">
+        <header class="slide-header compact-header">
+          <div class="eyebrow">08 &bull; SQL ANALYTICS COMMAND CENTER</div>
+          <h2>Aggregates, GROUP BY + HAVING &amp; Subqueries in Action</h2>
+          <p class="subtitle">Real phpMyAdmin outputs from COUNT, SUM, AVG, MIN, MAX, HAVING, NOT IN &amp; Correlated EXISTS</p>
+        </header>
+
+        <!-- Top 3 KPI Cards -->
+        <div class="kpi-grid">
+          <!-- KPI 1 -->
+          <div class="kpi-card border-blue">
+            <div class="kpi-head">
+              <strong class="text-blue">CATALOG STATS</strong>
+              <span class="badge-mini bg-blue">Q7: AGG</span>
+            </div>
+            <div class="stat-trio">
+              <div><strong class="stat-big">12</strong><span>FOODS</span></div>
+              <div><strong class="stat-big text-blue">256</strong><span>AVG KCAL</span></div>
+              <div><strong class="stat-big text-green">8</strong><span>ILLNESS-SAFE</span></div>
+            </div>
+            <div class="range-visual">
+              <div class="range-bar"><div class="range-fill" style="width: 37%"></div><span class="range-thumb" style="left: 37%"></span></div>
+              <div class="range-labels">
+                <span class="text-green">MIN: 60 kcal</span>
+                <span class="text-blue">AVG: 256.1</span>
+                <span class="text-orange">MAX: 590 kcal</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI 2 -->
+          <div class="kpi-card border-green">
+            <div class="kpi-head">
+              <strong class="text-green">DAILY TARGET</strong>
+              <span class="badge-mini bg-green">Q8: HAVING</span>
+            </div>
+            <div class="donut-row">
+              <div class="donut-wrap">
+                <svg viewBox="0 0 120 120" class="donut-svg">
+                  <circle cx="60" cy="60" r="46" class="donut-bg" />
+                  <circle cx="60" cy="60" r="46" class="donut-fg" stroke-dasharray="289" stroke-dashoffset="207" />
+                </svg>
+                <div class="donut-center">
+                  <strong>668</strong>
+                  <span>kcal logged</span>
+                </div>
+              </div>
+              <div class="kpi-details">
+                <h4>Suvik (Nov 30)</h4>
+                <ul>
+                  <li>Target: 2,350 kcal</li>
+                  <li class="text-green"><strong>Left: 1,682 kcal</strong></li>
+                  <li>Protein: 58.3 g</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <!-- KPI 3 -->
+          <div class="kpi-card border-orange">
+            <div class="kpi-head">
+              <strong class="text-orange">AI SCANNER KPI</strong>
+              <span class="badge-mini bg-orange">Q9: HAVING</span>
+            </div>
+            <div class="donut-row">
+              <div class="gauge-wrap">
+                <svg viewBox="0 0 120 75" class="gauge-svg">
+                  <path d="M 14 64 A 46 46 0 0 1 106 64" class="gauge-bg" />
+                  <path d="M 14 64 A 46 46 0 0 1 106 64" class="gauge-fg" stroke-dasharray="145" stroke-dashoffset="7" />
+                </svg>
+                <div class="gauge-center">
+                  <strong>95.2%</strong>
+                  <span>Avg Confidence</span>
+                </div>
+              </div>
+              <div class="kpi-details">
+                <h4>4 Multi-Item Scans</h4>
+                <ul>
+                  <li>12 Items Detected</li>
+                  <li class="text-green"><strong>6 Safe Picks Logged</strong></li>
+                  <li class="text-orange"><strong>6 Allergens Blocked</strong></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom 2 SQL Queries -->
+        <div class="analytics-sql-grid">
+          <div class="code-card">
+            <div class="code-header">
+              <span>daily_intake_analytics.sql &nbsp; (Q8 &bull; Q9)</span>
+              <span class="badge-mini bg-green">GROUP BY + HAVING</span>
+            </div>
+            <pre><code><span class="kw">SELECT</span> u.full_name, <span class="fn">COUNT</span>(fl.log_id) <span class="kw">AS</span> meals,
+       <span class="fn">SUM</span>(fc.calories * fl.servings) <span class="kw">AS</span> total_kcal,
+       (nt.target_calories - <span class="fn">SUM</span>(fc.calories * fl.servings)) <span class="kw">AS</span> left_kcal
+<span class="kw">FROM</span> food_logs fl <span class="kw">JOIN</span> users u ... <span class="kw">JOIN</span> nutrition_targets nt
+<span class="kw">GROUP BY</span> u.user_id, fl.logged_date, nt.target_calories
+<span class="kw">HAVING</span> <span class="fn">SUM</span>(fc.calories * fl.servings) &gt; <span class="num">200</span>;</code></pre>
+          </div>
+
+          <div class="code-card">
+            <div class="code-header">
+              <span>safe_recommendation_subquery.sql &nbsp; (Q10 &bull; Q11)</span>
+              <span class="badge-mini bg-orange">SUBQUERY &bull; EXISTS</span>
+            </div>
+            <pre><code><span class="kw">SELECT</span> food_name, calories, protein_g <span class="kw">FROM</span> food_catalog
+<span class="kw">WHERE</span> food_id <span class="kw">NOT IN</span> (
+  <span class="kw">SELECT</span> fa.food_id <span class="kw">FROM</span> food_allergens fa
+  <span class="kw">JOIN</span> user_allergies ua <span class="kw">ON</span> ... <span class="kw">WHERE</span> ua.user_id = <span class="num">1</span>
+) <span class="kw">AND</span> protein_g &gt; (<span class="kw">SELECT</span> <span class="fn">AVG</span>(protein_g) <span class="kw">FROM</span> food_catalog);
+<span class="cmt">-- Q11 Correlated EXISTS: WHERE EXISTS (SELECT 1 FROM scan_sessions)</span></code></pre>
+            <div class="sql-output-strip">
+              <strong>OUTPUT &rarr;</strong> Grilled Chicken &bull; Beef Tehari &bull; Chicken Clear Soup
+            </div>
+          </div>
+        </div>
+
+        <footer class="slide-footer">
+          <span>NutriSense &bull; SE223 Database Management System</span>
+          <span>08 / 09</span>
+        </footer>
+      </div>
+    </section>
+
+    <!-- ==================== SLIDE 9: CONCLUSION & LIVE Q&A ==================== -->
+    <section class="slide" data-title="Thank You & Q&A">
+      <div class="slide-inner closing-grid">
+        <div class="closing-left">
+          <div class="eyebrow">09 &bull; CONCLUSION &amp; LIVE Q&amp;A</div>
+          <h1 class="hero-title">Thank <span class="grad-text">You!</span></h1>
+          <p class="hero-subtitle">
+            NutriSense delivers zero-anomaly 3NF data integrity with real-time food safety &amp; personalized nutrition tracking.
+          </p>
+          <div class="qa-banner">ANY QUESTIONS? LET'S DISCUSS!</div>
+        </div>
+
+        <div class="closing-right">
+          <div class="qr-card">
+            <span class="qr-badge bg-green">LIVE PROTOTYPE</span>
+            <div class="qr-frame">
+              <img
+                src="https://api.qrserver.com/v1/create-qr-code/?size=220x220&color=0f172a&bgcolor=ffffff&data=https://nutri-sense-gamma.vercel.app"
+                alt="QR code for NutriSense prototype"
+              />
+            </div>
+            <p class="qr-caption">Scan here to visit NutriSense</p>
+            <a href="https://nutri-sense-gamma.vercel.app" target="_blank" rel="noopener" class="qr-link">
+              https://nutri-sense-gamma.vercel.app
+            </a>
+            <span class="verified-note">Verified Scannable QR &bull; Live Prototype</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Floating Presentation Controls -->
+  <nav class="controls" aria-label="Slide Navigation">
+    <button id="prevBtn" class="ctrl-btn" title="Previous Slide (Left Arrow)">&larr;</button>
+    <span class="slide-counter" id="slideCounter">01 / 09</span>
+    <button id="nextBtn" class="ctrl-btn" title="Next Slide (Right Arrow)">&rarr;</button>
+    <div class="ctrl-divider"></div>
+    <button id="overviewBtn" class="ctrl-btn" title="Slide Overview (G)">Grid</button>
+    <button id="fullscreenBtn" class="ctrl-btn" title="Toggle Fullscreen (F)">Full</button>
+  </nav>
+
+  <!-- Slide Overview Modal -->
+  <div class="overview-modal" id="overviewModal" hidden>
+    <div class="overview-sheet">
+      <div class="overview-top">
+        <h3>Jump to Slide</h3>
+        <button id="closeOverview" class="ctrl-btn">&times;</button>
+      </div>
+      <div class="overview-grid" id="overviewGrid"></div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
